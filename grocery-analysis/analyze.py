@@ -17,11 +17,9 @@ for row in rows:
     item['sales'] += sales
     item['value'] += stock * price
     item['revenue'] += sales * price * D('0.9')
-with (HERE / 'product_results.csv').open('w', encoding='utf-8-sig', newline='') as f:
-    writer = csv.writer(f)
-    writer.writerow(['Product_Name', 'Stock_Quantity', 'Inventory_Value', 'Sales_Volume', 'Discounted_Revenue'])
-    for name, p in sorted(products.items()):
-        writer.writerow([name, p['stock'], f"{p['value']:.2f}", p['sales'], f"{p['revenue']:.2f}"])
+print('Product | Stock | Inventory value | Sales | Revenue after 10% discount')
+for name, p in sorted(products.items()):
+    print(f"{name} | {p['stock']} | ${p['value']:.2f} | {p['sales']} | ${p['revenue']:.2f}")
 max_sales = max(p['sales'] for p in products.values())
 print(f'Rows: {len(rows)}, Products: {len(products)}')
 print(f"Inventory value: ${sum((p['value'] for p in products.values()), D('0')):,.2f}")
